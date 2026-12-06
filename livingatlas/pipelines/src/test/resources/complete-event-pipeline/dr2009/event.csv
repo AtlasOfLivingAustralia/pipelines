@@ -1,5 +1,4 @@
-eventID,eventType,parentEventID,eventDate,eventTime,habitat,samplingProtocol,sampleSizeValue,sampleSizeUnit,samplingEffort,fieldNotes,eventRemarks,locationID,country,stateProvince,locality,minimumDepthInMeters,maximumDepthInMeters,verbatimDepth,decimalLatitude,decimalLongitude,footprintWKT
-SV0,Survey,,,,habitat1,samplingProtocol1,,,,,,,Australia,New South Wales,,,,,,,
-SV0/G8952501,Subsurvey,SV0,,,habitat1,samplingProtocol1,,,,,,,Australia,New South Wales,,,,,,,
-S120101356,SiteVisit,SV0/G8952501,1/1/2001,,,,,,,,,BMP7,Australia,New South Wales,"Potato Point Spud , Batemans",,,,-36.0999996,150.1333328,
-URN:CornellLabOfOrnithology:EBIRD:OBS1533634088:event,Find,S120101356,1/1/2001,,,,,,,,,,,,,,,,,,
+eventID,eventType,eventName,eventDate,samplingProtocol,parentEventID,projectID,projectTitle,protocolNames,protocolDescriptions,sampleSizeValue,sampleSizeUnit,allSpeciesReported,locationID,country,stateProvince,locality,localityType,decimalLatitude,decimalLongitude,geodeticDatum,eventRemarks
+SV0,Survey,Area,1974-06-15T07:00:00/2026-08-31T13:15:00,Area,,,,,,,,,,,,,,,,,
+SV0/G3548894,Subsurvey,,2018-10-27T11:55:00/2018-10-27T12:15:00,,SV0,1046,BirdLife Australia 2ha 20 minute Survey,P23,Area,,,,,,,,,,,,
+S49485138,SiteVisit,,2018-10-27T11:55:00/2018-10-27T12:15:00,Area,SV0/G3548894,1046,BirdLife Australia 2ha 20 minute Survey,P23,Area,2.0,ha,Yes,L6082099,Australia,Australian Capital Territory,Namadgi National Park--Rendezvous Creek,H,-35.730414,148.996643,WGS84,

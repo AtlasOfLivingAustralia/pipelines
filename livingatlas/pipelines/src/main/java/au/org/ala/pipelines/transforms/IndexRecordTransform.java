@@ -190,6 +190,10 @@ public class IndexRecordTransform implements Serializable, IndexFields {
     skipKeys.add("recordedByIds"); // multi value field
     skipKeys.add(DwcTerm.identifiedByID.simpleName()); // multi value field
     skipKeys.add(DwcTerm.recordedByID.simpleName()); // multi value field
+    skipKeys.add(DwcTerm.projectID.simpleName());
+    skipKeys.add(DwcTerm.projectTitle.simpleName());
+    skipKeys.add(DwcTerm.fundingAttribution.simpleName());
+    skipKeys.add(DwcTerm.fundingAttributionID.simpleName());
     skipKeys.add("machineTags");
     skipKeys.add("parentsLineage");
     skipKeys.add(DwcTerm.establishmentMeans.simpleName());
@@ -388,9 +392,28 @@ public class IndexRecordTransform implements Serializable, IndexFields {
 
     // apply inherited fields as required
     applyEventCore(indexRecord, ecr, skipKeys);
+    mergeProjectIds(indexRecord);
     applyEventLocation(indexRecord, elr, skipKeys);
     applyEventTemporal(indexRecord, etr, skipKeys);
     return indexRecord.build();
+  }
+
+  private static void mergeProjectIds(IndexRecord.Builder indexRecord) {
+    Map<String, List<String>> values = indexRecord.getMultiValues();
+    List<String> eventProjectIds = values.remove(DwcTerm.projectID.simpleName());
+    // projectId in basicRecord
+    // https://github.com/AtlasOfLivingAustralia/pipelines/blob/develop/sdks/models/src/main/avro/core/basic-record.avsc#L66
+    List<String> occurrenceProjectIds = values.remove("projectId");
+    Set<String> projectIds = new LinkedHashSet<>();
+    if (eventProjectIds != null) {
+      projectIds.addAll(eventProjectIds);
+    }
+    if (occurrenceProjectIds != null) {
+      projectIds.addAll(occurrenceProjectIds);
+    }
+    if (!projectIds.isEmpty()) {
+      values.put(DwcTerm.projectID.simpleName(), new ArrayList<>(projectIds));
+    }
   }
 
   // Attempt JSON parse - best effort service only, if this fails, we carry on indexing
@@ -887,6 +910,10 @@ public class IndexRecordTransform implements Serializable, IndexFields {
         .add(DwcTerm.associatedOccurrences.simpleName())
         .add(DwcTerm.identifiedByID.simpleName())
         .add(DwcTerm.recordedByID.simpleName())
+        .add(DwcTerm.projectID.simpleName())
+        .add(DwcTerm.projectTitle.simpleName())
+        .add(DwcTerm.fundingAttribution.simpleName())
+        .add(DwcTerm.fundingAttributionID.simpleName())
         .add(STATE_CONSERVATION)
         .add(COUNTRY_CONSERVATION)
         .build();

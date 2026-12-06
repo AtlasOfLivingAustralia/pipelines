@@ -1,4 +1,2 @@
-occurrenceID,eventID,basisOfRecord,scientificName,phylum,class,order,family,individualCount
-occurrence1,URN:CornellLabOfOrnithology:EBIRD:OBS1533634088:event,HumanObservation,Latropiscis purpurissatus,Chordata,Actinopterygii,Aulopiformes,Aulopidae,1
-occurrence2,URN:CornellLabOfOrnithology:EBIRD:OBS1533634088:event,HumanObservation,Latropiscis purpurissatus,Chordata,Actinopterygii,Aulopiformes,Aulopidae,1
-occurrence3,URN:CornellLabOfOrnithology:EBIRD:OBS1533634088:event,HumanObservation,Callocephalon fimbriatum,Chordata,Aves,PSITTACIFORMES,CACATUIDAE,1
+eventID,occurrenceID,collectionCode,basisOfRecord,recordedByID,individualCount,occurrenceStatus,establishmentMeans,behavior,lifeStage,sex,breedingCode,breedingCategory,taxonConceptID,taxonRank,scientificName,vernacularName,identificationType,occurrenceRemarks
+S49485138,URN:CornellLabOfOrnithology:EBIRD:OBS673387764,EBIRD,HumanObservation,obsr547256,2,present,,,,,,,avibase-49394DD2,species,Callocephalon fimbriatum,Gang-gang Cockatoo,species,
