@@ -99,8 +99,7 @@ public class ClusteringPipeline {
     // O(candidatesCutoff) instead of O(group size) and prevents OOM on hot keys (e.g. a species +
     // location + date shared by hundreds of thousands of records). Full materialisation is kept
     // only when debug AVRO output is requested.
-    final int candidatesCap =
-        options.isOutputDebugAvro() ? Integer.MAX_VALUE : candidatesCutoff;
+    final int candidatesCap = options.isOutputDebugAvro() ? Integer.MAX_VALUE : candidatesCutoff;
 
     // create hashes for everything
     PCollection<HashKeyOccurrence> hashAll =

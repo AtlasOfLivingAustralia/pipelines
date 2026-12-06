@@ -202,20 +202,20 @@ public class EBirdCompleteEventPipelineTestIT {
 
     // index
     IndexingPipelineOptions solrOptions =
-            PipelinesOptionsFactory.create(
-                    IndexingPipelineOptions.class,
-                    new String[] {
-                            "--datasetId=" + datasetID,
-                            "--attempt=1",
-                            "--runner=SparkRunner",
-                            "--metaFileName=" + ValidationUtils.INDEXING_METRICS,
-                            "--targetPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
-                            "--inputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
-                            "--allDatasetsInputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird/all-datasets",
-                            "--properties=" + itUtils.getPropertiesFilePath(),
-                            "--includeSensitiveDataChecks=true",
-                            "--includeImages=false"
-                    });
+        PipelinesOptionsFactory.create(
+            IndexingPipelineOptions.class,
+            new String[] {
+              "--datasetId=" + datasetID,
+              "--attempt=1",
+              "--runner=SparkRunner",
+              "--metaFileName=" + ValidationUtils.INDEXING_METRICS,
+              "--targetPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
+              "--inputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
+              "--allDatasetsInputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird/all-datasets",
+              "--properties=" + itUtils.getPropertiesFilePath(),
+              "--includeSensitiveDataChecks=true",
+              "--includeImages=false"
+            });
 
     // check ready for index - should be true as includeSampling=true and sampling now generated
     assertTrue(ValidationUtils.checkReadyForIndexing(solrOptions).getValid());
@@ -224,17 +224,17 @@ public class EBirdCompleteEventPipelineTestIT {
 
     // export lat lngs
     SamplingPipelineOptions samplingOptions =
-            PipelinesOptionsFactory.create(
-                    SamplingPipelineOptions.class,
-                    new String[] {
-                            "--datasetId=" + datasetID,
-                            "--attempt=1",
-                            "--runner=DirectRunner",
-                            "--targetPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
-                            "--inputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
-                            "--allDatasetsInputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird/all-datasets",
-                            "--properties=" + itUtils.getPropertiesFilePath()
-                    });
+        PipelinesOptionsFactory.create(
+            SamplingPipelineOptions.class,
+            new String[] {
+              "--datasetId=" + datasetID,
+              "--attempt=1",
+              "--runner=DirectRunner",
+              "--targetPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
+              "--inputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
+              "--allDatasetsInputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird/all-datasets",
+              "--properties=" + itUtils.getPropertiesFilePath()
+            });
     SamplingPipeline.run(samplingOptions);
 
     // sample
@@ -243,24 +243,24 @@ public class EBirdCompleteEventPipelineTestIT {
 
     // solr
     SolrPipelineOptions solrOptions2 =
-            PipelinesOptionsFactory.create(
-                    SolrPipelineOptions.class,
-                    new String[] {
-                            "--datasetId=" + datasetID,
-                            "--attempt=1",
-                            "--runner=SparkRunner",
-                            "--metaFileName=" + ValidationUtils.INDEXING_METRICS,
-                            "--targetPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
-                            "--inputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
-                            "--allDatasetsInputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird/all-datasets",
-                            "--properties=" + itUtils.getPropertiesFilePath(),
-                            "--zkHost=" + String.join(",", SolrUtils.getZkHosts()),
-                            "--solrCollection=" + INDEX_NAME,
-                            "--includeSampling=true",
-                            "--includeSensitiveDataChecks=true",
-                            "--includeImages=false",
-                            "--numOfPartitions=10"
-                    });
+        PipelinesOptionsFactory.create(
+            SolrPipelineOptions.class,
+            new String[] {
+              "--datasetId=" + datasetID,
+              "--attempt=1",
+              "--runner=SparkRunner",
+              "--metaFileName=" + ValidationUtils.INDEXING_METRICS,
+              "--targetPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
+              "--inputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird",
+              "--allDatasetsInputPath=/tmp/la-pipelines-test/complete-event-pipeline-ebird/all-datasets",
+              "--properties=" + itUtils.getPropertiesFilePath(),
+              "--zkHost=" + String.join(",", SolrUtils.getZkHosts()),
+              "--solrCollection=" + INDEX_NAME,
+              "--includeSampling=true",
+              "--includeSensitiveDataChecks=true",
+              "--includeImages=false",
+              "--numOfPartitions=10"
+            });
     IndexRecordToSolrPipeline.run(solrOptions2);
   }
 }

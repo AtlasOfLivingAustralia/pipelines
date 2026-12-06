@@ -149,7 +149,6 @@ public class CompleteEventPipelineTestIT {
     List<?> projectIds = (List<?>) record.get().get("projectID");
     assertTrue(projectIds.contains("RCN276730"));
     assertTrue(projectIds.contains("Artsproject_7-24"));
-
   }
 
   public void loadTestDataset(String datasetID, String inputPath) throws Exception {
