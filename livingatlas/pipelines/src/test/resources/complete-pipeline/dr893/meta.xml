@@ -60,5 +60,6 @@
         <field index="51" term="http://rs.tdwg.org/dwc/terms/typeStatus"/>
         <field index="52" term="http://rs.tdwg.org/dwc/terms/pathway"/>
         <field index="53" term="http://rs.tdwg.org/dwc/terms/eventType"/>
+        <field index="54" term="http://rs.tdwg.org/dwc/terms/projectID"/>
       </core>
     </archive>
