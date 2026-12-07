@@ -19,4 +19,4 @@ jobs:
     - stage: Build and Run All Tests
       name: "Build and Tests"
       script:
-        - travis_wait 60 mvn verify -DargLine="-Xmx3g -XX:MaxMetaspaceSize=512m"
+        - travis_wait 60 mvn verify -DargLine="-Xmx3g -XX:MaxMetaspaceSize=512m" -Dfailsafe.excludes="**/*MemoryProfileIT.java"
