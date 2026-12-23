@@ -27,6 +27,10 @@
     <field index="19" term="http://rs.tdwg.org/dwc/terms/decimalLatitude"/>
     <field index="20" term="http://rs.tdwg.org/dwc/terms/decimalLongitude"/>
     <field index="21" term="http://rs.tdwg.org/dwc/terms/footprintWKT"/>
+    <field index="22" term="http://rs.tdwg.org/dwc/terms/projectID"/>
+    <field index="23" term="http://rs.tdwg.org/dwc/terms/projectTitle"/>
+    <field index="24" term="http://rs.tdwg.org/dwc/terms/fundingAttribution"/>
+    <field index="25" term="http://rs.tdwg.org/dwc/terms/fundingAttributionID"/>
   </core>
   <extension rowType="http://rs.tdwg.org/dwc/terms/Occurrence" encoding="UTF-8" fieldsTerminatedBy="," linesTerminatedBy="\r\n" fieldsEnclosedBy="&quot;" ignoreHeaderLines="1">
     <files>
@@ -42,6 +46,10 @@
     <field index="6" term="http://rs.tdwg.org/dwc/terms/order"/>
     <field index="7" term="http://rs.tdwg.org/dwc/terms/family"/>
     <field index="8" term="http://rs.tdwg.org/dwc/terms/individualCount"/>
+    <field index="9" term="http://rs.tdwg.org/dwc/terms/sex"/>
+    <field index="10" term="http://rs.tdwg.org/dwc/terms/typeStatus"/>
+    <field index="11" term="http://rs.tdwg.org/dwc/terms/degreeOfEstablishment"/>
+    <field index="12" term="http://rs.tdwg.org/dwc/terms/lifeStage"/>
   </extension>
   <extension rowType="http://rs.tdwg.org/dwc/terms/MeasurementOrFact" encoding="UTF-8" fieldsTerminatedBy="," linesTerminatedBy="\r\n" fieldsEnclosedBy="&quot;" ignoreHeaderLines="1">
     <files>

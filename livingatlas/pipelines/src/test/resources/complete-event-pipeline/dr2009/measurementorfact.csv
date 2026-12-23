@@ -1,2 +1,3 @@
-eventID,occurrenceID,measurementID,measurementType,measurementValue,measurementAccuracy,measurementUnit,measurementDeterminedDate,measurementMethod,measurementRemarks
-URN:CornellLabOfOrnithology:EBIRD:OBS1533634088:event,occurrence4,measurement1,transectBlock,1,,,5/12/2005,,
+eventID,measurementID,measurementType,measurementValue,measurementUnit
+S1234,14a1071c-5f61-471c-bcd3-6cd6fffb6fbe,effortArea,2.0,ha
+S1234,f040ace8-19d3-4eb1-9846-e8c3fb37d8cc,duration,20.0,min

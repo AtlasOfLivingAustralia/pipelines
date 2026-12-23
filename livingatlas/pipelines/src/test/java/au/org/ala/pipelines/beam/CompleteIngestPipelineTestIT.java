@@ -150,12 +150,28 @@ public class CompleteIngestPipelineTestIT {
     assertEquals("native", record.get().get("raw_establishmentMeans"));
     assertEquals("native", record.get().get("establishmentMeans"));
 
+    // 'larvae' in lifeStage is processed as 'Larva'
+    assertEquals("larvae", record.get().get("raw_lifeStage"));
+    assertEquals("Larva", record.get().get("lifeStage"));
+
+    // 'larvae' in lifeStage is processed as 'Larva'
+    assertEquals("m", record.get().get("raw_sex"));
+    assertEquals("Male", record.get().get("sex"));
+
+    assertEquals("locotype", record.get().get("raw_typeStatus"));
+    assertEquals("Topotype", ((List<?>) record.get().get("typeStatus")).get(0));
+
+    assertEquals("research", record.get().get("raw_pathway"));
+    assertEquals("research", record.get().get("pathway"));
+
+    assertEquals("survey", record.get().get("eventType"));
+
     // recordByID and identifiedByID
     assertEquals("id3", record.get().get("raw_recordedByID"));
-    assertEquals("id3", ((List) record.get().get("recordedByID")).get(0));
+    assertEquals("id3", ((List<?>) record.get().get("recordedByID")).get(0));
     assertEquals("id1|id2", record.get().get("raw_identifiedByID"));
-    assertEquals("id1", ((List) record.get().get("identifiedByID")).get(0));
-    assertEquals("id2", ((List) record.get().get("identifiedByID")).get(1));
+    assertEquals("id1", ((List<?>) record.get().get("identifiedByID")).get(0));
+    assertEquals("id2", ((List<?>) record.get().get("identifiedByID")).get(1));
 
     // raw state and raw country conservation
     assertEquals("Extinct", record.get().get("raw_stateConservation"));
@@ -163,6 +179,14 @@ public class CompleteIngestPipelineTestIT {
 
     // organismQuantity
     assertEquals("e", record.get().get("organismQuantity"));
+
+    // projectId
+    assertEquals(
+        "https://www.inat.org/projects/fishes|https://www.inat.org/projects/trees",
+        record.get().get("raw_projectID"));
+    List<?> projectIds = (List<?>) record.get().get("projectID");
+    assertTrue(projectIds.contains("https://www.inat.org/projects/fishes"));
+    assertTrue(projectIds.contains("https://www.inat.org/projects/trees"));
   }
 
   public void loadTestDataset(String datasetID, String inputPath) throws Exception {
