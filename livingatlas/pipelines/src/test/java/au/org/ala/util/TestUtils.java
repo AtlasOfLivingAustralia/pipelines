@@ -16,6 +16,7 @@ import java.util.zip.GZIPOutputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 import lombok.extern.slf4j.Slf4j;
+import okhttp3.HttpUrl;
 import okhttp3.mockwebserver.Dispatcher;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
@@ -233,10 +234,14 @@ public class TestUtils {
                     .setBody(responseBody);
               }
 
-              if (request
-                  .getPath()
-                  .startsWith(
-                      "/distribution/outliers/https%253A%252F%252Fbiodiversity.org.au%252Fafd%252Ftaxa%252F0c3e2403-05c4-4a43-8019-30e6d657a283")) {
+              HttpUrl url = request.getRequestUrl();
+              if ("POST".equals(request.getMethod())
+                  && url != null
+                  && url.pathSegments().size() == 3
+                  && "distribution".equals(url.pathSegments().get(0))
+                  && "outliers".equals(url.pathSegments().get(1))
+                  && "https://biodiversity.org.au/afd/taxa/0c3e2403-05c4-4a43-8019-30e6d657a283"
+                      .equals(url.pathSegments().get(2))) {
                 String responseBody =
                     FileUtils.readFileToString(
                         new File("src/test/resources/sampling-service/multi-value.json"), "UTF-8");
